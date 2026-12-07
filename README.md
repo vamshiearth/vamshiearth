@@ -31,7 +31,7 @@ I build backend systems that hold up under real traffic — and lately, platform
 ## 🛠️ Tech Stack
 
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=java,spring,python,fastapi,postgres,kafka,redis,docker,kubernetes,aws,react,typescript,git,githubactions&theme=dark" alt="Tech stack" />
+  <img src="https://skillicons.dev/icons?i=java,spring,python,fastapi,postgres,kafka,redis,docker,kubernetes,aws,react,typescript,git,githubactions&theme=dark" alt="Tech stack: Java, Spring Boot, Python, FastAPI, PostgreSQL, Kafka, Redis, Docker, Kubernetes, AWS, React, TypeScript, Git, GitHub Actions" />
 </div>
 
 **Languages:** Java · Python · TypeScript · SQL
@@ -75,6 +75,3 @@ I build backend systems that hold up under real traffic — and lately, platform
 - 🌐 **Portfolio:** [vamshikasarla.netlify.app](https://vamshikasarla.netlify.app)
 - 💻 **Best way to see my work:** [DealFlow](https://github.com/vamshiearth/DealFlow) and [CloudPilot](https://github.com/vamshiearth/CloudPilot) — code, docs, and live demos are all public
 
-<div align="center">
-  <img src="https://www.gitskins.com/api/section/highlights?username=vamshiearth&theme=neon" alt="Highlights — GitSkins" width="100%" />
-</div>
