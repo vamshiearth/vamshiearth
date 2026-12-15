@@ -1,61 +1,67 @@
-# Hi, I'm Vamshi Kasarla
+# Vamshi Kasarla
 
-<a href="https://github.com/vamshiearth">
-  <img src="https://readme-typing-svg.demolab.com?font=Inter&size=20&pause=1200&color=1A56DB&center=false&width=600&lines=Backend+Software+Engineer;Java+%7C+Spring+Boot+%7C+Python+%7C+FastAPI" alt="Backend Software Engineer — Java, Spring Boot, Python, FastAPI" />
-</a>
+**Backend Software Engineer | Java · Spring Boot | Applied AI — RAG & LLM Integration**
 
-Software Engineer with **4+ years of experience** building production backend systems — distributed services, event-driven pipelines, and AI-powered platforms.
+Boston, MA · Open to relocate anywhere in the US
 
-📍 Boston, MA · Open to relocate anywhere in the US · 🎓 M.S. Computer Science, UMass Boston
+Backend-focused Software Engineer with an M.S. in Computer Science and 4+ years of experience building secure REST APIs, event-driven microservices, and full-stack applications with Java, Spring Boot, Python/FastAPI, React, and PostgreSQL. Recently integrating AI/LLM features into enterprise applications, including RAG pipelines with pgvector and Amazon Bedrock. Experienced deploying services with Docker, Kubernetes, AWS, Terraform, and CI/CD.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Vamshi_Kasarla-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/vamshi-kasarla)
-[![Portfolio](https://img.shields.io/badge/Portfolio-vamshikasarla.netlify.app-24292F?style=flat-square&logo=netlify&logoColor=white)](https://vamshikasarla.netlify.app)
+## Technical Skills
 
----
+- **Languages:** Java, Python, TypeScript, JavaScript, SQL
+- **Backend:** Spring Boot, Spring Security, JPA/Hibernate, FastAPI, SQLAlchemy, REST/OpenAPI, JWT/RBAC, LangChain, Amazon Bedrock
+- **Frontend:** React, Vite
+- **Data & Messaging:** PostgreSQL, pgvector, Redis, Kafka
+- **Cloud & DevOps:** AWS, Docker, Kubernetes, Terraform, GitHub Actions
+- **Observability & Testing:** Prometheus, Grafana, OpenTelemetry, unit/integration testing
+- **Concepts:** Data Structures & Algorithms, System Design, Microservices
 
-## About
+## Experience
 
-I build backend systems that hold up under real traffic — and lately, platforms that put AI to work inside real products.
+### Software Engineer (Contract) — VJ Creative Solutions LLC (Remote) · May 2026 – Present
 
-- **Back End Developer, JK Techno Hub** (2020–2023) — high-traffic REST APIs in Java & Spring Boot, JWT / RBAC security, and an event-driven Kafka + Redis pipeline that replaced a batch process
-- **Software Engineer, VJ Creative Solutions** (2026–Present) — FastAPI platform that converts PDF / DOCX / TXT documents into structured, evidence-linked requirements, with pgvector semantic search
-- Outside work, I ship complete products end to end — DealFlow and CloudPilot below are public, with live demos
+Enterprise AI knowledge & workflow platform.
 
----
+- Build backend microservices in Java (Spring Boot) and Python (FastAPI) integrating LLM-powered capabilities into enterprise applications via REST APIs.
+- Implement Retrieval-Augmented Generation (RAG) pipelines over 10,000+ enterprise documents — chunking, embeddings, and semantic search with PostgreSQL/pgvector — with Amazon Bedrock for document summarization, contextual Q&A, and structured information extraction.
+- Develop asynchronous document-processing workflows handling 500+ documents daily, with retries, error handling, and duplicate-processing prevention; in validation testing, extracted 200+ structured requirements across 15+ sample documents at under 45 seconds per document.
+- Built automated LLM evaluation pipelines assessing response accuracy, contextual relevance, hallucinations, and retrieval quality.
 
-## Tech Stack
+### Back End Developer — JK Techno Hub, Noida, India · Jan 2020 – Jul 2023
 
-<img src="https://skillicons.dev/icons?i=java,spring,python,fastapi,postgres,kafka,redis,docker,kubernetes,aws,react,typescript,git,githubactions" alt="Java, Spring Boot, Python, FastAPI, PostgreSQL, Kafka, Redis, Docker, Kubernetes, AWS, React, TypeScript, Git, GitHub Actions" />
-
-**Languages:** Java · Python · TypeScript · SQL
-**Backend:** Spring Boot · FastAPI · Spring Security · JPA / Hibernate · SQLAlchemy · REST / OpenAPI · Microservices
-**Data & Messaging:** PostgreSQL · pgvector · MySQL · Apache Kafka · Redis
-**DevOps & Observability:** Docker · Kubernetes · AWS · Terraform · GitHub Actions · Prometheus · Grafana · OpenTelemetry
-
----
+- Built REST APIs in Java and Spring Boot with Spring Data JPA, Hibernate, and PostgreSQL; cut response times on key endpoints by over 75% (from ~800 ms to ~180 ms) by profiling slow queries and adding targeted composite PostgreSQL indexes.
+- Secured services with JWT authentication and role-based access control using Spring Security; wrote unit and integration tests covering core API and security flows.
+- Replaced a scheduled batch process with an event-driven pipeline using Apache Kafka and Redis caching, moving data updates to near real time; cut scheduled batch runtimes by ~70% (from ~40 min to ~12 min per run) by optimizing Kafka consumer batch sizing, connection pooling, and PostgreSQL bulk upserts.
+- Containerized services with Docker, deployed to Kubernetes, and automated releases with GitHub Actions CI/CD.
 
 ## Featured Projects
 
-| Project | Description | Links |
-| --- | --- | --- |
-| **DealFlow** | Enterprise CPQ deal-desk platform. Full approval state machine (draft → manager → finance → VP → approved), dynamic routing by discount, margin and deal value, exception handling, and a complete audit trail. RBAC across 5 roles. <br/>*Java 21 · Spring Boot · Spring Security · JWT · React · TypeScript · PostgreSQL · Docker* | [GitHub](https://github.com/vamshiearth/DealFlow) · [Live Demo](https://dealflow-demo.netlify.app) |
-| **CloudPilot** | Multi-tenant SaaS operations platform. Tenant isolation at the API boundary, Kafka-driven audit pipeline, Redis caching that degrades gracefully to PostgreSQL, cost intelligence, and full Prometheus / Grafana / OpenTelemetry observability. <br/>*Java 21 · Spring Boot · Kafka · Redis · PostgreSQL · React · Kubernetes · Terraform · AWS* | [GitHub](https://github.com/vamshiearth/CloudPilot) · [Live Demo](https://cloudpilot-demo.netlify.app) |
+### PR Review Agent — AI-Powered GitHub App for Automated Pull Request Reviews
 
----
+[GitHub](https://github.com/vamshiearth/pr-review-agent) · [Live](https://vamshi-pr-review-agent.netlify.app)
 
-## GitHub at a Glance
+*Java · Spring Boot · React · TypeScript · PostgreSQL/pgvector · Docker · GitHub Actions*
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=vamshiearth&theme=github" alt="GitHub profile details" width="100%" />
+- Built an installable GitHub App that reviews live pull requests automatically: inline comments on exact diff lines, a PR summary with a 0–100 risk score, and suggested fixes, re-reviewing on each push with idempotent webhook processing.
+- Designed the review engine with two modes behind an LLM adapter: AI reviews via Google Gemini, plus a deterministic rules mode driven by a per-repo .pr-agent.yaml custom rules file.
+- Implemented GitHub App authentication (JWT and installation tokens), webhook signature verification, and a React/TypeScript dashboard with GitHub OAuth sign-in; 14 automated tests with GitHub Actions CI, deployed on Render and Netlify with PostgreSQL/pgvector on Neon.
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=vamshiearth&theme=github" alt="GitHub stats" />
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=vamshiearth&theme=github" alt="Repositories per language" />
+### CloudPilot — Cloud-Native Multi-Tenant SaaS Platform
 
-<img src="https://streak-stats.demolab.com?user=vamshiearth&theme=default&hide_border=true" alt="GitHub contribution streak" />
+[GitHub](https://github.com/vamshiearth/CloudPilot) · [Live](https://cloudpilot-demo.netlify.app)
 
----
+*Java · Spring Boot · React · PostgreSQL · Redis · Kafka · Kubernetes · AWS · Terraform*
 
-## Connect
+- Developed a multi-tenant SaaS platform managing users, projects, tasks, subscriptions, and audit records, enforcing tenant isolation through JWT authentication and RBAC.
+- Integrated Redis caching, rate limiting, and Kafka event processing; validated resilience across 6 failure scenarios spanning Redis, Kafka, audit services, PostgreSQL, backend APIs, and the frontend.
+- Containerized and deployed with Docker/Kubernetes; provisioned AWS infrastructure with Terraform, with GitHub Actions CI/CD, Trivy scanning, and Prometheus/Grafana observability (Micrometer, OpenTelemetry).
+
+## Education
+
+**M.S. in Computer Science** — University of Massachusetts Boston, Boston, MA (Jan 2024 – Aug 2026)
+
+## Contact
 
 - **LinkedIn:** [linkedin.com/in/vamshi-kasarla](https://www.linkedin.com/in/vamshi-kasarla)
 - **Portfolio:** [vamshikasarla.netlify.app](https://vamshikasarla.netlify.app)
-- **Work:** [DealFlow](https://github.com/vamshiearth/DealFlow) and [CloudPilot](https://github.com/vamshiearth/CloudPilot) — code, documentation, and live demos are all public
+- **GitHub:** [github.com/vamshiearth](https://github.com/vamshiearth)
