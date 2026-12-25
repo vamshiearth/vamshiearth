@@ -4,7 +4,7 @@
 
 Boston, MA · Open to relocate anywhere in the US
 
-Backend Software Engineer with 4+ years of experience and an M.S. in Computer Science, building secure APIs and distributed systems (Java, Spring Boot, PostgreSQL, Kafka) and RAG/LLM workflows (Python/FastAPI, pgvector, Amazon Bedrock).
+Backend Software Engineer with 4+ years of experience and an M.S. in Computer Science, building secure APIs and distributed systems (Java, Spring Boot, PostgreSQL, Kafka) and RAG/LLM workflows (Python/FastAPI, pgvector).
 
 [LinkedIn](https://www.linkedin.com/in/vamshi-kasarla) · [Portfolio](https://vamshikasarla.netlify.app)
 
@@ -41,9 +41,9 @@ A multi-tenant SaaS platform for projects, teams, subscriptions and audit histor
 ### Software Engineer (Contract) · VJ Creative Solutions LLC (Remote) · May 2026 – Present
 
 - Built Java/Spring Boot and Python/FastAPI services that bring LLM features to a knowledge and workflow platform used by contract reviewers.
-- Implemented RAG retrieval with pgvector and Amazon Bedrock. Recall@8 rose from 18.5% to 39.3% on LegalBench-RAG mini (776 questions), through embedding-model and chunking experiments tuned on a dev split.
-- Extracted 1,500+ structured requirements across 100 sample documents in validation testing, with zero duplicates on repeat uploads and about 11 seconds per contract.
-- Built automated LLM evaluation. Extraction F1 measured 0.313 on a 40-contract CUAD test set, up from a 0.237 baseline.
+- Implemented RAG retrieval with pgvector. Recall@8 rose from 18.5% to 39.3% on LegalBench-RAG mini (776 questions), through embedding-model and chunking experiments tuned on a dev split.
+- Extracted 1,400+ contract clauses across 100 sample contracts in validation testing, with zero duplicates on repeat uploads and a median of about 15 seconds per contract.
+- Built automated LLM evaluation. Extraction F1 measured 0.27 on a 40-contract CUAD test set, up from a 0.21 baseline.
 
 ### Back End Developer (Part-time) · JK Techno Hub, Noida, India (Remote) · Jan 2020 – Jul 2023
 
@@ -56,7 +56,7 @@ A multi-tenant SaaS platform for projects, teams, subscriptions and audit histor
 
 - **Languages:** Java, Python, TypeScript, JavaScript, SQL
 - **Backend:** Spring Boot, Spring Security, JPA/Hibernate, FastAPI, SQLAlchemy, REST/OpenAPI, JWT/RBAC
-- **AI & LLM:** RAG, LangChain, Amazon Bedrock, semantic retrieval, LLM evaluation
+- **AI & LLM:** RAG, LangChain, semantic retrieval, LLM evaluation
 - **Frontend:** React, Vite
 - **Data & Messaging:** PostgreSQL, pgvector, Redis, Kafka
 - **Cloud & DevOps:** AWS, Docker, Kubernetes, Terraform, GitHub Actions
