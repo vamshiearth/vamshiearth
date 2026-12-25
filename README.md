@@ -1,67 +1,90 @@
 # Vamshi Kasarla
 
-**Backend Software Engineer | Java · Spring Boot | Applied AI — RAG & LLM Integration**
+**Backend Software Engineer | Java · Spring Boot · Kafka · Applied AI (RAG / LLM)**
 
 Boston, MA · Open to relocate anywhere in the US
 
-Backend-focused Software Engineer with an M.S. in Computer Science and 4+ years of experience building secure REST APIs, event-driven microservices, and full-stack applications with Java, Spring Boot, Python/FastAPI, React, and PostgreSQL. Recently integrating AI/LLM features into enterprise applications, including RAG pipelines with pgvector and Amazon Bedrock. Experienced deploying services with Docker, Kubernetes, AWS, Terraform, and CI/CD.
+Backend Software Engineer with 4+ years of experience and an M.S. in Computer Science, building secure APIs and distributed systems (Java, Spring Boot, PostgreSQL, Kafka) and RAG/LLM workflows (Python/FastAPI, pgvector, Amazon Bedrock).
 
-## Technical Skills
+[LinkedIn](https://www.linkedin.com/in/vamshi-kasarla) · [Portfolio](https://vamshikasarla.netlify.app)
 
-- **Languages:** Java, Python, TypeScript, JavaScript, SQL
-- **Backend:** Spring Boot, Spring Security, JPA/Hibernate, FastAPI, SQLAlchemy, REST/OpenAPI, JWT/RBAC, LangChain, Amazon Bedrock
-- **Frontend:** React, Vite
-- **Data & Messaging:** PostgreSQL, pgvector, Redis, Kafka
-- **Cloud & DevOps:** AWS, Docker, Kubernetes, Terraform, GitHub Actions
-- **Observability & Testing:** Prometheus, Grafana, OpenTelemetry, unit/integration testing
-- **Concepts:** Data Structures & Algorithms, System Design, Microservices
+## Projects
 
-## Experience
+### PR Review Agent
 
-### Software Engineer (Contract) — VJ Creative Solutions LLC (Remote) · May 2026 – Present
+An installable GitHub App that reviews pull requests with a risk score and line-level fixes.
 
-Enterprise AI knowledge & workflow platform.
+[Code](https://github.com/vamshiearth/pr-review-agent) · [Live](https://vamshi-pr-review-agent.netlify.app) · ![CI](https://github.com/vamshiearth/pr-review-agent/actions/workflows/ci.yml/badge.svg)
 
-- Build backend microservices in Java (Spring Boot) and Python (FastAPI) integrating LLM-powered capabilities into enterprise applications via REST APIs.
-- Implement Retrieval-Augmented Generation (RAG) pipelines over 10,000+ enterprise documents — chunking, embeddings, and semantic search with PostgreSQL/pgvector — with Amazon Bedrock for document summarization, contextual Q&A, and structured information extraction.
-- Develop asynchronous document-processing workflows handling 500+ documents daily, with retries, error handling, and duplicate-processing prevention; in validation testing, extracted 200+ structured requirements across 15+ sample documents at under 45 seconds per document.
-- Built automated LLM evaluation pipelines assessing response accuracy, contextual relevance, hallucinations, and retrieval quality.
+*Java · Spring Boot · React · TypeScript · PostgreSQL · Docker · GitHub Actions*
 
-### Back End Developer — JK Techno Hub, Noida, India · Jan 2020 – Jul 2023
+- Verified webhooks, idempotent jobs and re-reviews on every push. Reviews interrupted by a restart are finished and posted once.
+- Files are analyzed in parallel. The median pipeline time for an 18-file pull request fell from 2.01 s to 0.36 s, in [local benchmarks](https://github.com/vamshiearth/pr-review-agent/blob/main/docs/REVIEW-RELIABILITY.md) against a simulated model.
+- Rate limiting, retries, and LLM, MIXED and RULES modes that report how much of each review the model really covered.
+- GitHub App JWT and installation tokens, and a dashboard with GitHub sign-in.
 
-- Built REST APIs in Java and Spring Boot with Spring Data JPA, Hibernate, and PostgreSQL; cut response times on key endpoints by over 75% (from ~800 ms to ~180 ms) by profiling slow queries and adding targeted composite PostgreSQL indexes.
-- Secured services with JWT authentication and role-based access control using Spring Security; wrote unit and integration tests covering core API and security flows.
-- Replaced a scheduled batch process with an event-driven pipeline using Apache Kafka and Redis caching, moving data updates to near real time; cut scheduled batch runtimes by ~70% (from ~40 min to ~12 min per run) by optimizing Kafka consumer batch sizing, connection pooling, and PostgreSQL bulk upserts.
-- Containerized services with Docker, deployed to Kubernetes, and automated releases with GitHub Actions CI/CD.
+### CloudPilot
 
-## Featured Projects
+A multi-tenant SaaS platform for projects, teams, subscriptions and audit history.
 
-### PR Review Agent — AI-Powered GitHub App for Automated Pull Request Reviews
-
-[GitHub](https://github.com/vamshiearth/pr-review-agent) · [Live](https://vamshi-pr-review-agent.netlify.app)
-
-*Java · Spring Boot · React · TypeScript · PostgreSQL/pgvector · Docker · GitHub Actions*
-
-- Built an installable GitHub App that reviews live pull requests automatically: inline comments on exact diff lines, a PR summary with a 0–100 risk score, and suggested fixes, re-reviewing on each push with idempotent webhook processing.
-- Designed the review engine with two modes behind an LLM adapter: AI reviews via Google Gemini, plus a deterministic rules mode driven by a per-repo .pr-agent.yaml custom rules file.
-- Implemented GitHub App authentication (JWT and installation tokens), webhook signature verification, and a React/TypeScript dashboard with GitHub OAuth sign-in; 14 automated tests with GitHub Actions CI, deployed on Render and Netlify with PostgreSQL/pgvector on Neon.
-
-### CloudPilot — Cloud-Native Multi-Tenant SaaS Platform
-
-[GitHub](https://github.com/vamshiearth/CloudPilot) · [Live](https://cloudpilot-demo.netlify.app)
+[Code](https://github.com/vamshiearth/CloudPilot) · [Demo](https://cloudpilot-demo.netlify.app) · ![CI](https://github.com/vamshiearth/CloudPilot/actions/workflows/ci.yml/badge.svg) ![Failure drill](https://github.com/vamshiearth/CloudPilot/actions/workflows/failure-drill.yml/badge.svg)
 
 *Java · Spring Boot · React · PostgreSQL · Redis · Kafka · Kubernetes · AWS · Terraform*
 
-- Developed a multi-tenant SaaS platform managing users, projects, tasks, subscriptions, and audit records, enforcing tenant isolation through JWT authentication and RBAC.
-- Integrated Redis caching, rate limiting, and Kafka event processing; validated resilience across 6 failure scenarios spanning Redis, Kafka, audit services, PostgreSQL, backend APIs, and the frontend.
-- Containerized and deployed with Docker/Kubernetes; provisioned AWS infrastructure with Terraform, with GitHub Actions CI/CD, Trivy scanning, and Prometheus/Grafana observability (Micrometer, OpenTelemetry).
+- Tenant isolation comes from the signed-in user on the server, never from the request, with JWT and role-based access control.
+- A [failure drill](https://github.com/vamshiearth/CloudPilot/blob/main/docs/failure-drill.md) stops Redis, Kafka, the Audit Service, PostgreSQL, the Core API and the frontend in turn, and checks that nothing is lost.
+- Transactional outbox, dead-letter topic, per-tenant rate limits in Redis, and plan limits that hold under simultaneous requests.
+- Deployed temporarily to AWS EKS with Terraform. Trivy scanning, Prometheus, Grafana and OpenTelemetry.
+
+### DealFlow
+
+A deal desk that routes sales quotes through discount exceptions and multi-level approvals.
+
+[Code](https://github.com/vamshiearth/DealFlow) · ![Backend CI](https://github.com/vamshiearth/DealFlow/actions/workflows/backend-ci.yml/badge.svg)
+
+*Java · Spring Boot · React · TypeScript · PostgreSQL · Flyway · Docker*
+
+- A rule engine picks the approvers from the deal's discount, margin and value, and nobody can skip a step.
+- Optimistic locking means two simultaneous decisions cannot both succeed. Nobody can approve a deal they created.
+- Every decision is in an audit trail. CPQ quotes come from a mock behind an adapter, not a live Oracle system.
+
+### Interview Coach
+
+Practice interviews with timed rounds, scoring and questions drawn from your resume.
+
+[Code](https://github.com/vamshiearth/interview-coach) · ![CI](https://github.com/vamshiearth/interview-coach/actions/workflows/ci.yml/badge.svg)
+
+*Python · FastAPI · React · TypeScript · PostgreSQL*
+
+- Answers are scored by a language model when one is configured, and by a repeatable rubric when it is not or when it fails.
+
+## Experience
+
+### Software Engineer (Contract) · VJ Creative Solutions LLC (Remote) · May 2026 – Present
+
+- Built Java/Spring Boot and Python/FastAPI services that bring LLM features to a knowledge and workflow platform used by contract reviewers.
+- Implemented RAG retrieval with pgvector and Amazon Bedrock. Recall@8 rose from 18.5% to 39.3% on LegalBench-RAG mini (776 questions), through embedding-model and chunking experiments tuned on a dev split.
+- Extracted 1,500+ structured requirements across 100 sample documents in validation testing, with zero duplicates on repeat uploads and about 11 seconds per contract.
+- Built automated LLM evaluation. Extraction F1 measured 0.313 on a 40-contract CUAD test set, up from a 0.237 baseline.
+
+### Back End Developer · JK Techno Hub, Noida, India · Jan 2020 – Jul 2023
+
+- Reduced key API response times by over 75% (~800 ms to ~180 ms) for customer order management, by profiling JPA queries and adding composite PostgreSQL indexes.
+- Cut batch runtime by ~70% (~40 min to ~12 min) with Kafka event processing, Redis caching, bulk PostgreSQL upserts, and batch and connection pool tuning.
+- Secured REST APIs with Spring Security, JWT and RBAC, with unit and integration tests for the core flows.
+- Automated Docker and Kubernetes deployments with GitHub Actions, Helm and ArgoCD.
+
+## Skills
+
+- **Languages:** Java, Python, TypeScript, JavaScript, SQL
+- **Backend:** Spring Boot, Spring Security, JPA/Hibernate, FastAPI, SQLAlchemy, REST/OpenAPI, JWT/RBAC
+- **AI & LLM:** RAG, LangChain, Amazon Bedrock, semantic retrieval, LLM evaluation
+- **Frontend:** React, Vite
+- **Data & Messaging:** PostgreSQL, pgvector, Redis, Kafka
+- **Cloud & DevOps:** AWS, Docker, Kubernetes, Terraform, GitHub Actions
+- **Observability & Testing:** Prometheus, Grafana, OpenTelemetry, unit and integration testing
 
 ## Education
 
-**M.S. in Computer Science** — University of Massachusetts Boston, Boston, MA (Jan 2024 – Aug 2026)
-
-## Contact
-
-- **LinkedIn:** [linkedin.com/in/vamshi-kasarla](https://www.linkedin.com/in/vamshi-kasarla)
-- **Portfolio:** [vamshikasarla.netlify.app](https://vamshikasarla.netlify.app)
-- **GitHub:** [github.com/vamshiearth](https://github.com/vamshiearth)
+- **M.S. in Computer Science**, University of Massachusetts Boston · Jan 2024 – Aug 2026
+- **B.Tech in Information Technology**, B.V. Raju Institute of Technology, Hyderabad, India · Jun 2019 – Jul 2023
