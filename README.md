@@ -36,28 +36,6 @@ A multi-tenant SaaS platform for projects, teams, subscriptions and audit histor
 - Transactional outbox, dead-letter topic, per-tenant rate limits in Redis, and plan limits that hold under simultaneous requests.
 - Deployed temporarily to AWS EKS with Terraform. Trivy scanning, Prometheus, Grafana and OpenTelemetry.
 
-### DealFlow
-
-A deal desk that routes sales quotes through discount exceptions and multi-level approvals.
-
-[Code](https://github.com/vamshiearth/DealFlow) · ![Backend CI](https://github.com/vamshiearth/DealFlow/actions/workflows/backend-ci.yml/badge.svg)
-
-*Java · Spring Boot · React · TypeScript · PostgreSQL · Flyway · Docker*
-
-- A rule engine picks the approvers from the deal's discount, margin and value, and nobody can skip a step.
-- Optimistic locking means two simultaneous decisions cannot both succeed. Nobody can approve a deal they created.
-- Every decision is in an audit trail. CPQ quotes come from a mock behind an adapter, not a live Oracle system.
-
-### Interview Coach
-
-Practice interviews with timed rounds, scoring and questions drawn from your resume.
-
-[Code](https://github.com/vamshiearth/interview-coach) · ![CI](https://github.com/vamshiearth/interview-coach/actions/workflows/ci.yml/badge.svg)
-
-*Python · FastAPI · React · TypeScript · PostgreSQL*
-
-- Answers are scored by a language model when one is configured, and by a repeatable rubric when it is not or when it fails.
-
 ## Experience
 
 ### Software Engineer (Contract) · VJ Creative Solutions LLC (Remote) · May 2026 – Present
@@ -67,7 +45,7 @@ Practice interviews with timed rounds, scoring and questions drawn from your res
 - Extracted 1,500+ structured requirements across 100 sample documents in validation testing, with zero duplicates on repeat uploads and about 11 seconds per contract.
 - Built automated LLM evaluation. Extraction F1 measured 0.313 on a 40-contract CUAD test set, up from a 0.237 baseline.
 
-### Back End Developer · JK Techno Hub, Noida, India · Jan 2020 – Jul 2023
+### Back End Developer (Part-time) · JK Techno Hub, Noida, India (Remote) · Jan 2020 – Jul 2023
 
 - Reduced key API response times by over 75% (~800 ms to ~180 ms) for customer order management, by profiling JPA queries and adding composite PostgreSQL indexes.
 - Cut batch runtime by ~70% (~40 min to ~12 min) with Kafka event processing, Redis caching, bulk PostgreSQL upserts, and batch and connection pool tuning.
