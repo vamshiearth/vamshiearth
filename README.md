@@ -4,7 +4,7 @@
 
 **Backend Software Engineer** in Boston. I build secure APIs and systems that keep working when parts of them stop, with Java, Spring Boot, PostgreSQL and Kafka. Lately also AI search over documents, with Python, FastAPI and pgvector. 4+ years of experience and an M.S. in Computer Science.
 
-**I'm looking for a software engineering job, and I can move anywhere in the US.**
+**Open to software engineering roles anywhere in the US.** I'm happy to move.
 
 [Portfolio](https://vamshiclaude-portfolio.vamshiboston.workers.dev) · [LinkedIn](https://www.linkedin.com/in/vamshi-kasarla)
 
