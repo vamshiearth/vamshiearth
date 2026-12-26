@@ -1,40 +1,59 @@
+<a href="https://vamshiclaude-portfolio.vamshiboston.workers.dev"><img src="images/banner.jpg" alt="Things break. Mine keep working. Java, Spring Boot, PostgreSQL, Kafka and AI search." width="100%"></a>
+
 # Vamshi Kasarla
 
-**Backend Software Engineer | Java · Spring Boot · Kafka · Applied AI (RAG / LLM)**
+**Backend Software Engineer** in Boston. I build secure APIs and systems that keep working when parts of them stop, with Java, Spring Boot, PostgreSQL and Kafka. Lately also AI search over documents, with Python, FastAPI and pgvector. 4+ years of experience and an M.S. in Computer Science.
 
-Boston, MA · Open to relocate anywhere in the US
+**I'm looking for a software engineering job, and I can move anywhere in the US.**
 
-Backend Software Engineer with 4+ years of experience and an M.S. in Computer Science, building secure APIs and distributed systems (Java, Spring Boot, PostgreSQL, Kafka) and RAG/LLM workflows (Python/FastAPI, pgvector).
+[Portfolio](https://vamshiclaude-portfolio.vamshiboston.workers.dev) · [LinkedIn](https://www.linkedin.com/in/vamshi-kasarla)
 
-[LinkedIn](https://www.linkedin.com/in/vamshi-kasarla) · [Portfolio](https://vamshikasarla.netlify.app)
+## What I built
 
-## Projects
-
-### PR Review Agent
-
-An installable GitHub App that reviews pull requests with a risk score and line-level fixes.
-
-[Code](https://github.com/vamshiearth/pr-review-agent) · [Live](https://vamshi-pr-review-agent.netlify.app) · ![CI](https://github.com/vamshiearth/pr-review-agent/actions/workflows/ci.yml/badge.svg)
-
-*Java · Spring Boot · React · TypeScript · PostgreSQL · Docker · GitHub Actions*
-
-- Verified webhooks, idempotent jobs and re-reviews on every push. Reviews interrupted by a restart are finished and posted once.
-- Files are analyzed in parallel. The median pipeline time for an 18-file pull request fell from 2.01 s to 0.36 s, in [local benchmarks](https://github.com/vamshiearth/pr-review-agent/blob/main/docs/REVIEW-RELIABILITY.md) against a simulated model.
-- Rate limiting, retries, and LLM, MIXED and RULES modes that report how much of each review the model really covered.
-- GitHub App JWT and installation tokens, and a dashboard with GitHub sign-in.
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://cloudpilot.vamshiboston.workers.dev"><img src="images/cloudpilot.jpg" alt="CloudPilot's home screen with tasks, costs, projects and activity"></a>
 
 ### CloudPilot
 
-A multi-tenant SaaS platform for projects, teams, subscriptions and audit history.
+One workspace for a company's projects, people and cloud budget. Many companies share it, and each one only sees its own work.
 
-[Code](https://github.com/vamshiearth/CloudPilot) · [Demo](https://cloudpilot-demo.netlify.app) · ![CI](https://github.com/vamshiearth/CloudPilot/actions/workflows/ci.yml/badge.svg) ![Failure drill](https://github.com/vamshiearth/CloudPilot/actions/workflows/failure-drill.yml/badge.svg)
+- A [failure drill](https://github.com/vamshiearth/CloudPilot/blob/main/docs/failure-drill.md) breaks it in 8 ways on every pull request, such as stopping Redis, Kafka or PostgreSQL, and checks that nothing is lost.
+- The server takes the company from the signed-in user, never from the request.
+- Transactional outbox, dead-letter topic, rate limits per company, and plan limits that hold when requests arrive together.
+- Ran on AWS EKS with Terraform. I shut it down after testing to stop the cost.
 
-*Java · Spring Boot · React · PostgreSQL · Redis · Kafka · Kubernetes · AWS · Terraform*
+*Java 21 · Spring Boot · PostgreSQL · Kafka · Redis · React · Kubernetes · Terraform*
 
-- Tenant isolation comes from the signed-in user on the server, never from the request, with JWT and role-based access control.
-- A [failure drill](https://github.com/vamshiearth/CloudPilot/blob/main/docs/failure-drill.md) stops Redis, Kafka, the Audit Service, PostgreSQL, the Core API and the frontend in turn, and checks that nothing is lost.
-- Transactional outbox, dead-letter topic, per-tenant rate limits in Redis, and plan limits that hold under simultaneous requests.
-- Deployed temporarily to AWS EKS with Terraform. Trivy scanning, Prometheus, Grafana and OpenTelemetry.
+**[Try it, no sign-in](https://cloudpilot.vamshiboston.workers.dev) · [Code](https://github.com/vamshiearth/CloudPilot)**
+
+![CI](https://github.com/vamshiearth/CloudPilot/actions/workflows/ci.yml/badge.svg) ![Failure drill](https://github.com/vamshiearth/CloudPilot/actions/workflows/failure-drill.yml/badge.svg)
+
+</td>
+<td width="50%" valign="top">
+<a href="https://pr-review-agent.vamshiboston.workers.dev"><img src="images/pr-review-agent.jpg" alt="A pull request on paper, marked with a red pencil"></a>
+
+### PR Review Agent
+
+A GitHub App that reads a pull request, comments on the exact lines that need attention, and scores the risk from 0 to 100.
+
+- An AI model reads up to ten files per request. If it can't answer, fixed rules read them, and every review says who read what.
+- Signed webhooks. A delivery that comes twice counts once.
+- A new push replaces a review that is still running. A review that a restart interrupts is finished and posted once.
+- Teams set their own rules in a small file in their repository.
+
+*Java 21 · Spring Boot · PostgreSQL · React · TypeScript · three.js · GitHub API*
+
+**[Try it in your browser](https://pr-review-agent.vamshiboston.workers.dev) · [Code](https://github.com/vamshiearth/pr-review-agent) · [A real review](https://github.com/vamshiearth/CloudPilot/pull/4)**
+
+![CI](https://github.com/vamshiearth/pr-review-agent/actions/workflows/ci.yml/badge.svg)
+
+</td>
+</tr>
+</table>
+
+Also: [DealFlow](https://github.com/vamshiearth/DealFlow), which routes sales discounts to the right approvers, and [Interview Coach](https://github.com/vamshiearth/interview-coach), which scores spoken answers to interview questions.
 
 ## Experience
 
@@ -65,4 +84,4 @@ A multi-tenant SaaS platform for projects, teams, subscriptions and audit histor
 ## Education
 
 - **M.S. in Computer Science**, University of Massachusetts Boston · Jan 2024 – Aug 2026
-- **B.Tech in Information Technology**, B.V. Raju Institute of Technology, Hyderabad, India · Jun 2019 – Jul 2023
+- **B.Tech in Information Technology**, B.V. Raju Institute of Technology, India · Jun 2019 – Jul 2023
