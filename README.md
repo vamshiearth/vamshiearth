@@ -2,7 +2,9 @@
 
 # Vamshi Kasarla
 
-**Backend Software Engineer** in Boston. I build secure APIs and systems that keep working when parts of them stop, with Java, Spring Boot, PostgreSQL and Kafka. Lately also AI search over documents, with Python, FastAPI and pgvector. 4+ years of experience and an M.S. in Computer Science.
+**Backend Software Engineer** in Boston. I build secure APIs and systems that keep working when parts of them stop, with Java, Spring Boot, PostgreSQL and Kafka. Lately also AI search over documents, with Python, FastAPI and pgvector.
+
+4+ years of part-time and contract experience building Java/Spring Boot APIs, Kafka pipelines, and AI search services, plus an M.S. in Computer Science. Cut made-up LLM answers from 44% to 10% and 4.4M-record import time by 87%.
 
 **Open to software engineering roles anywhere in the US.** I'm happy to move.
 
@@ -19,10 +21,9 @@
 
 One workspace for a company's projects, people and cloud budget. Many companies share it, and each one only sees its own work.
 
-- A [failure drill](https://github.com/vamshiearth/CloudPilot/blob/main/docs/failure-drill.md) breaks it in 8 ways on every pull request, such as stopping Redis, Kafka or PostgreSQL, and checks that nothing is lost.
-- The server takes the company from the signed-in user, never from the request.
-- Transactional outbox, dead-letter topic, rate limits per company, and plan limits that hold when requests arrive together.
-- Ran on AWS EKS with Terraform. I shut it down after testing to stop the cost.
+- Isolated each company's data with server-side tenant checks and role-based access across a Spring Boot, Kafka, Redis, and PostgreSQL system.
+- Wrote a [drill that breaks the system 8 ways](https://github.com/vamshiearth/CloudPilot/blob/main/docs/failure-drill.md) on every pull request, including Kafka, Redis, and PostgreSQL outages, and checks that no saved change is lost.
+- Validated it on AWS EKS with Terraform, with Prometheus, Grafana, and OpenTelemetry monitoring. I shut it down after testing to stop the cost.
 
 *Java 21 · Spring Boot · PostgreSQL · Kafka · Redis · React · Kubernetes · Terraform*
 
@@ -38,10 +39,8 @@ One workspace for a company's projects, people and cloud budget. Many companies 
 
 A GitHub App that reads a pull request, comments on the exact lines that need attention, and scores the risk from 0 to 100.
 
-- An AI model reads up to ten files per request. If it can't answer, fixed rules read them, and every review says who read what.
-- Signed webhooks. A delivery that comes twice counts once.
-- A new push replaces a review that is still running. A review that a restart interrupts is finished and posted once.
-- Teams set their own rules in a small file in their repository.
+- Comments on risky lines and scores each change; ran 24 reviews on 12 pull requests in CloudPilot.
+- Keeps working when the AI is down by falling back to a second model, then fixed rules, and resumes interrupted reviews without posting twice; 160 backend tests run in CI.
 
 *Java 21 · Spring Boot · PostgreSQL · React · TypeScript · three.js · GitHub API*
 
@@ -59,27 +58,25 @@ Also: [DealFlow](https://github.com/vamshiearth/DealFlow), which routes sales di
 
 ### Software Engineer (Contract) · VJ Creative Solutions LLC (Remote) · May 2026 – Present
 
-- Built Java/Spring Boot and Python/FastAPI services that bring LLM features to a knowledge and workflow platform used by contract reviewers.
-- Implemented RAG retrieval with pgvector. Recall@8 rose from 18.5% to 39.3% on LegalBench-RAG mini (776 questions), through embedding-model and chunking experiments tuned on a dev split.
-- Extracted 1,400+ contract clauses across 100 sample contracts in validation testing, with zero duplicates on repeat uploads and a median of about 15 seconds per contract.
-- Built automated LLM evaluation. Extraction F1 measured 0.27 on a 40-contract CUAD test set, up from a 0.21 baseline.
+- Built a contract review platform in Java/Spring Boot and Python/FastAPI that identifies the contract type with 96% accuracy on 661 held-out contracts and quotes up to 41 types of clauses word for word.
+- Raised clauses found from 23% to 86%, and correct extractions from 20% to 73%, on 40 expert-annotated contracts by replacing embedding similarity with trained TF-IDF and logistic regression models.
+- Processed 1,378 contracts in 42 minutes (1,970 per hour) across 4 parallel workers, with zero duplicates and automatic recovery when a worker was killed mid-run, using an asynchronous PostgreSQL job queue.
+- Cut LLM answers containing made-up statements from 44% to 10% on the same 60 benchmark questions, and to 9% across 388 held-out questions, using a reranker, a larger open-source model, and stricter prompts, measured by a second model that checked every sentence.
+- Raised relevant contract text found by search from 41% to 54% on 388 held-out questions, with the same amount of retrieved text, by reranking the top 100 matches with a small language model.
 
 ### Back End Developer (Part-time) · JK Techno Hub, Noida, India (Remote) · Jan 2020 – Jul 2023
 
-- Reduced key API response times by over 75% (~800 ms to ~180 ms) for customer order management, by profiling JPA queries and adding composite PostgreSQL indexes.
-- Cut batch runtime by ~70% (~40 min to ~12 min) with Kafka event processing, Redis caching, bulk PostgreSQL upserts, and batch and connection pool tuning.
+- Reduced key API response times for customer order management, by profiling JPA queries and adding composite PostgreSQL indexes.
+- Cut batch runtime with Kafka event processing, Redis caching, bulk PostgreSQL upserts, and batch and connection pool tuning.
 - Secured REST APIs with Spring Security, JWT and RBAC, with unit and integration tests for the core flows.
 - Automated Docker and Kubernetes deployments with GitHub Actions, Helm and ArgoCD.
 
 ## Skills
 
-- **Languages:** Java, Python, TypeScript, JavaScript, SQL
-- **Backend:** Spring Boot, Spring Security, JPA/Hibernate, FastAPI, SQLAlchemy, REST/OpenAPI, JWT/RBAC
-- **AI & LLM:** RAG, LangChain, semantic retrieval, LLM evaluation
-- **Frontend:** React, Vite
-- **Data & Messaging:** PostgreSQL, pgvector, Redis, Kafka
-- **Cloud & DevOps:** AWS, Docker, Kubernetes, Terraform, GitHub Actions
-- **Observability & Testing:** Prometheus, Grafana, OpenTelemetry, unit and integration testing
+- **Languages & Tools:** Java, Python, SQL, TypeScript, JavaScript, Git, Maven
+- **Backend:** Spring Boot, Spring Security, JWT, JPA/Hibernate, FastAPI, REST/OpenAPI, Kafka, Redis, PostgreSQL
+- **Cloud & DevOps:** AWS, Docker, Kubernetes, Helm, ArgoCD, Terraform, GitHub Actions, CI/CD, Prometheus, Grafana
+- **AI, Frontend & Testing:** RAG, pgvector, LangChain, LLM evaluation, React, JUnit, Testcontainers, Mockito, pytest
 
 ## Education
 
